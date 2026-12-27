@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMAAL Technologies | HR Attendance Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="hr-shell">
+    <!-- Top Header -->
+    <header class="hr-top">
+      <div class="brand">
+        <h1>UMAAL Technologies • HR Attendance</h1>
+        <p>Add employees, delete records, mark daily attendance, and review monthly summaries.</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="date-box">
+          <label for="attendanceDate">Attendance Date</label>
+          <input type="date" id="attendanceDate" />
+        </div>
+
+        <div class="view-switcher" role="tablist" aria-label="Attendance Views">
+          <button type="button" class="tab-btn active" id="dailyTabBtn" data-view="daily">Daily Marking</button>
+          <button type="button" class="tab-btn" id="monthlyTabBtn" data-view="monthly">Monthly Summary</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Summary Counters -->
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-card total">
+        <span id="totalLabel">Total Employees</span>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="stat-card present">
+        <span>Present</span>
+        <strong id="presentCount">0</strong>
+      </div>
+      <div class="stat-card absent">
+        <span>Absent</span>
+        <strong id="absentCount">0</strong>
+      </div>
+      <div class="stat-card leave">
+        <span>On Leave</span>
+        <strong id="leaveCount">0</strong>
+      </div>
+    </section>
+
+    <!-- Add Employee Form -->
+    <form class="add-form" id="addEmployeeForm">
+      <input type="text" id="empNameInput" placeholder="Employee full name (e.g. Ali Raza)" required />
+      <input type="text" id="empRoleInput" placeholder="Role / Dept (optional, e.g. Sales)" />
+      <button type="submit" class="btn btn-gold">+ Add Employee</button>
+    </form>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="toolbar" aria-label="Search and Filters">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search employee by name or role/department..."
+          autocomplete="off"
+        />
+        <button type="button" class="btn btn-ghost-sm" id="clearSearchBtn">Clear</button>
+      </div>
+
+      <div class="month-picker" id="monthPickerWrap">
+        <label for="summaryMonth">Summary Month</label>
+        <input type="month" id="summaryMonth" />
+      </div>
+    </section>
+
+    <!-- Daily View -->
+    <section id="dailyView" class="view-panel active">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>Employee</th>
+              <th>Role / Department</th>
+              <th>Mark Attendance</th>
+              <th class="del-col" style="width: 95px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="employeeTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Monthly Summary View -->
+    <section id="monthlyView" class="view-panel" hidden>
+      <div class="monthly-meta">
+        <span id="monthlyMetaText">Showing records for selected month</span>
+        <button type="button" class="btn btn-outline" id="exportMonthlyCsvBtn">Export Monthly CSV</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>Employee</th>
+              <th>Role / Department</th>
+              <th>Present</th>
+              <th>Absent</th>
+              <th>Leave</th>
+              <th>Unmarked</th>
+              <th>Attendance %</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom Controls -->
+    <div class="footer-actions">
+      <span class="footer-note">Data is saved automatically in your browser (localStorage).</span>
+      <div class="footer-buttons">
+        <button type="button" class="btn btn-outline" id="printReportBtn">Print Report</button>
+        <button type="button" class="btn btn-outline" id="exportCsvBtn">Export Daily CSV</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
